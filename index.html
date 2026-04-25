@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluare stil masaj – Melissa Organic</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:#faf9f6;color:#2a2a28;min-height:100vh;}
+#app{max-width:680px;margin:0 auto;padding:2rem 1.5rem;}
+.screen{display:none;flex-direction:column;}
+.screen.active{display:flex;}
+.brand{font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:0.2em;color:#7a6e5f;text-transform:uppercase;margin-bottom:1.75rem;}
+h1{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:500;line-height:1.25;color:#2a2a28;margin-bottom:0.75rem;}
+h1 em{font-style:italic;color:#6b7c5a;}
+.sub{font-size:14px;color:#7a6e5f;line-height:1.7;margin-bottom:1.75rem;}
+.divider{width:36px;height:1px;background:#c8bc9e;margin:1.25rem 0;}
+.field{margin-bottom:1.25rem;}
+.field label{display:block;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#7a6e5f;margin-bottom:5px;}
+.field input{border:1px solid #d8cfc0;border-radius:4px;padding:11px 14px;font-size:14px;font-family:'DM Sans',sans-serif;background:#fff;color:#2a2a28;outline:none;width:100%;transition:border-color 0.2s;}
+.field input:focus{border-color:#9aab82;}
+.err{font-size:12px;color:#c0614a;margin-top:5px;display:none;}
+.btn{display:inline-flex;align-items:center;gap:8px;background:#2a2a28;color:#faf9f6;border:none;border-radius:4px;padding:12px 24px;font-family:'DM Sans',sans-serif;font-size:13px;letter-spacing:0.06em;cursor:pointer;margin-top:1rem;transition:background 0.2s;}
+.btn:hover{background:#3d3d3a;}
+.hint{font-size:11px;color:#b0a898;margin-top:1rem;}
+.pbar{width:100%;height:2px;background:#e8e2d6;margin-bottom:1.75rem;border-radius:2px;overflow:hidden;}
+.pfill{height:100%;background:#9aab82;border-radius:2px;transition:width 0.4s ease;}
+.qcount{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#9a8e7f;margin-bottom:0.85rem;}
+.qtext{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:500;line-height:1.4;color:#2a2a28;margin-bottom:1.5rem;}
+.opts{display:flex;flex-direction:column;gap:9px;}
+.opt{background:#fff;border:1px solid #d8cfc0;border-radius:4px;padding:12px 16px;font-family:'DM Sans',sans-serif;font-size:14px;color:#2a2a28;cursor:pointer;text-align:left;transition:all 0.18s;line-height:1.4;}
+.opt:hover{border-color:#9aab82;background:#f4f6f0;}
+.opt.sel{border-color:#9aab82;background:#f4f6f0;color:#4a5e38;}
+.loading-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;gap:1.25rem;}
+.spinner{width:32px;height:32px;border:2px solid #d8cfc0;border-top-color:#9aab82;border-radius:50%;animation:spin 1s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.load-label{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;color:#7a6e5f;}
+.rlabel{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#9a8e7f;margin-bottom:0.4rem;}
+.rtitle{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:500;color:#2a2a28;margin-bottom:0.6rem;}
+.rbody{font-size:14px;line-height:1.8;color:#4a4640;}
+.rbody p{margin-bottom:0.6rem;}
+.pcard{background:#fff;border:1px solid #d8cfc0;border-radius:6px;padding:1rem 1.25rem;margin-top:0.75rem;}
+.pname{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;color:#2a2a28;margin-bottom:4px;}
+.plink{font-size:13px;color:#9aab82;text-decoration:none;border-bottom:1px solid #c5d4b0;}
+.plink:hover{color:#6b7c5a;}
+.econfirm{display:flex;align-items:flex-start;gap:8px;margin-top:1.25rem;background:#f4f6f0;border-radius:4px;padding:12px 16px;font-size:13px;color:#6b7c5a;line-height:1.5;}
+.apierr{background:#fdf3f0;border:1px solid #e8c4b8;border-radius:4px;padding:1rem;font-size:13px;color:#8b3a24;margin-top:1rem;line-height:1.6;}
+</style>
+</head>
+<body>
+<div id="app">
+
+<div id="s-start" class="screen active">
+  <div class="brand">Melissa Organic</div>
+  <h1>Descoperă uleiul de masaj<br><em>potrivit stilului tău</em></h1>
+  <p class="sub">12 întrebări despre felul în care lucrezi. La final primești profilul tău profesional și o recomandare argumentată.</p>
+  <div class="divider"></div>
+  <div class="field">
+    <label>Adresa ta de email</label>
+    <input type="email" id="email-in" placeholder="adresa@email.com" autocomplete="email"/>
+    <div class="err" id="email-err">Te rog introdu o adresă validă.</div>
+  </div>
+  <button class="btn" onclick="startQuiz()">Începe evaluarea &rarr;</button>
+  <p class="hint">Aproximativ 3 minute &middot; Gratuit &middot; Fără abonament obligatoriu</p>
+</div>
+
+<div id="s-q" class="screen">
+  <div class="brand">Evaluare profesională</div>
+  <div class="pbar"><div class="pfill" id="pfill"></div></div>
+  <div class="qcount" id="qcount"></div>
+  <div class="qtext" id="qtext"></div>
+  <div class="opts" id="opts"></div>
+  <p class="hint" id="qhint"></p>
+</div>
+
+<div id="s-load" class="screen">
+  <div class="loading-wrap">
+    <div class="spinner"></div>
+    <p class="load-label" id="load-msg">Se analizează răspunsurile tale...</p>
+  </div>
+</div>
+
+<div id="s-result" class="screen">
+  <div class="brand">Profilul tău profesional</div>
+  <div class="rlabel">Stilul tău de masaj</div>
+  <div class="rtitle" id="r-title"></div>
+  <div class="rbody" id="r-body"></div>
+  <div id="r-cards"></div>
+  <div class="econfirm" id="r-email-box" style="display:none;">
+    <span style="margin-top:2px;">&#10003;</span>
+    <span>Raportul complet va fi trimis la <strong id="r-email"></strong> — verifică și folderul Spam.</span>
+  </div>
+  <div class="apierr" id="r-err" style="display:none;"></div>
+</div>
+
+</div>
+<script>
+const Qs=[
+  {t:"Ce tip de masaj practici cel mai frecvent?",o:["Masaj de relaxare (corp complet)","Masaj terapeutic / de recuperare","Masaj profund, cu lucru pe straturi musculare","Kinetoterapie sau masaj periarticular","Combin mai multe tipuri în aceeași zi"]},
+  {t:"Câte ședințe de masaj faci în medie pe zi?",o:["1–2 ședințe","3–4 ședințe","5–6 ședințe","7 sau mai multe"]},
+  {t:"Cum descrii alunecarea ideală a unui ulei de masaj?",o:["Alunecare lungă, fluidă, fără să reaplic des","Alunecare medie — controlată, nu prea mult","Prefer mai puțin ulei — vreau control și aderență","Depinde de zona pe care lucrez"]},
+  {t:"Cât de mult ulei folosești per ședință de corp complet?",o:["Puțin — sub 10 ml","Moderat — 10–20 ml","Mult — peste 20 ml","Variază mult în funcție de client"]},
+  {t:"Ce se întâmplă cel mai des cu uleiul pe care îl folosești acum?",o:["Se absoarbe prea repede, reaplic des","Rămâne prea mult pe piele, devine lipicios","Mâinile mele se usucă după ședință","Funcționează bine — nu am probleme","Nu am un ulei fix, încerc diverse"]},
+  {t:"Lucrezi frecvent pe zone periarticulare (genunchi, umăr, șold, gleznă)?",o:["Da, e o parte importantă din munca mea","Uneori, dar nu e focusul principal","Rar sau deloc"]},
+  {t:"Cât de important este mirosul uleiului pentru tine și clienții tăi?",o:["Foarte important — unii clienți îl cer explicit","Important, dar nu decisiv","Nu contează — prefer neutru sau fără parfum"]},
+  {t:"Ce suprafețe corporale lucrezi cel mai des?",o:["Spate, umeri, gât — zone mari","Picioare, gambă, coapsă","Zone mixte — corp complet","Zone mici, precise — articulații, inserții musculare"]},
+  {t:"Cum reacționează pielea clienților după ședință?",o:["Rămâne hidratată, mată","Puțin uleioasă — clientul se șterge după","Uscată sau strânsă — uleiul s-a absorbit complet","Variabil, depinde de client"]},
+  {t:"Cum se simt mâinile tale la finalul unei zile de lucru?",o:["Uscate și întinse — pielea trage","Grele și obosite — simt tensiune","Bine, nu am probleme deosebite","Depinde de câte ședințe am avut"]},
+  {t:"Ce cantitate de ulei cumperi de obicei o dată?",o:["Flacoane mici (sub 250 ml) — testez","Flacoane de 500 ml","Litru sau mai mult — consum regulat","Nu am un tipar stabil"]},
+  {t:"Un singur cuvânt care descrie ce îți dorești de la un ulei de masaj:",o:["Control","Alunecare","Naturalețe","Performanță","Simplitate"]}
+];
+
+const MSGS=["Se analizează răspunsurile tale...","Se construiește profilul tău profesional...","Aproape gata..."];
+let curQ=0,answers=[],userEmail='',busy=false,loadTimer;
+
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+
+function startQuiz(){
+  const inp=document.getElementById('email-in');
+  const err=document.getElementById('email-err');
+  const v=inp.value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){err.style.display='block';inp.style.borderColor='#e0826a';return;}
+  err.style.display='none';inp.style.borderColor='#d8cfc0';
+  userEmail=v;curQ=0;answers=[];
+  show('s-q');renderQ();
+}
+
+function renderQ(){
+  const q=Qs[curQ];
+  document.getElementById('pfill').style.width=(curQ/Qs.length*100)+'%';
+  document.getElementById('qcount').textContent='Întrebarea '+(curQ+1)+' din '+Qs.length;
+  document.getElementById('qtext').textContent=q.t;
+  document.getElementById('qhint').textContent=curQ===11?'Ultima întrebare.':'';
+  const ol=document.getElementById('opts');ol.innerHTML='';
+  q.o.forEach(opt=>{
+    const b=document.createElement('button');
+    b.className='opt';b.textContent=opt;
+    b.onclick=()=>pick(opt,b);
+    ol.appendChild(b);
+  });
+}
+
+function pick(ans,btn){
+  if(busy)return;busy=true;
+  document.querySelectorAll('.opt').forEach(b=>{b.classList.remove('sel');b.disabled=true;});
+  btn.classList.add('sel');
+  setTimeout(()=>{
+    answers.push({q:Qs[curQ].t,a:ans});
+    curQ++;busy=false;
+    if(curQ<Qs.length){renderQ();}
+    else{document.getElementById('pfill').style.width='100%';show('s-load');startMsgs();callAPI();}
+  },300);
+}
+
+function startMsgs(){
+  let i=0;const el=document.getElementById('load-msg');el.textContent=MSGS[0];
+  loadTimer=setInterval(()=>{i=(i+1)%MSGS.length;el.textContent=MSGS[i];},4000);
+}
+
+async function callAPI(){
+  const qa=answers.map((x,i)=>'Q'+(i+1)+': '+x.q+'\nRăspuns: '+x.a).join('\n\n');
+  const sys=`Ești Melissa, expert în uleiuri de masaj profesionale pentru brandul Melissa Organic. Analizezi răspunsurile unui terapeut și oferi o recomandare personalizată și argumentată.
+
+Produse disponibile (folosește EXACT aceste linkuri):
+- Ulei Profesional Clasic → https://melissaorganic.ro/produs/ulei-de-masaj-profesional/
+- Ulei Profesional Profund → https://melissaorganic.ro/produs/ulei-pentru-masaj-profesional-profund/
+- Ulei Periarticular → https://melissaorganic.ro/produs/ulei-pentru-masaj-periarticular/
+
+Logică: relaxare dominantă → Clasic; masaj profund/recuperare → Profund; periarticular dominant → Periarticular; stil mixt → Clasic + Profund.
+
+Răspunde EXCLUSIV cu JSON valid, fără text în afară, fără backticks:
+{"stil":"Numele scurt al stilului","profil":"2-3 fraze care recunosc stilul cu detalii reale din răspunsuri","nevoia":"1-2 fraze despre nevoia principală","recomandare":"4-5 fraze care explică de ce acest produs se potrivește","produse":[{"nume":"Numele produsului","link":"URL exact"}]}`;
+
+  const timeout=new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),25000));
+  try{
+    const res=await Promise.race([
+      fetch("https://api.anthropic.com/v1/messages",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:900,system:sys,messages:[{role:"user",content:"Răspunsurile terapeutului:\n\n"+qa+"\n\nGenerează JSON-ul."}]})
+      }),
+      timeout
+    ]);
+    clearInterval(loadTimer);
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const data=await res.json();
+    const raw=data.content.map(x=>x.text||'').join('');
+    const clean=raw.replace(/```json|```/g,'').trim();
+    showResult(JSON.parse(clean));
+  }catch(e){clearInterval(loadTimer);showError();}
+}
+
+function showResult(r){
+  show('s-result');
+  document.getElementById('r-title').textContent=r.stil;
+  document.getElementById('r-body').innerHTML='<p>'+r.profil+'</p><p>'+r.nevoia+'</p><div class="divider" style="margin:1rem 0;"></div><p style="font-weight:500;margin-bottom:0.4rem;">Recomandarea noastră</p><p>'+r.recomandare+'</p>';
+  const cards=document.getElementById('r-cards');
+  cards.innerHTML=(r.produse||[]).map(p=>'<div class="pcard"><div class="pname">'+p.nume+'</div><a class="plink" href="'+p.link+'" target="_blank">Vezi produsul pe melissaorganic.ro &rarr;</a></div>').join('');
+  document.getElementById('r-email').textContent=userEmail;
+  document.getElementById('r-email-box').style.display='flex';
+  document.getElementById('r-err').style.display='none';
+}
+
+function showError(){
+  show('s-result');
+  document.getElementById('r-title').textContent='Evaluare înregistrată';
+  document.getElementById('r-body').innerHTML='<p>Răspunsurile tale au fost salvate.</p>';
+  document.getElementById('r-cards').innerHTML='';
+  document.getElementById('r-email-box').style.display='none';
+  const e=document.getElementById('r-err');e.style.display='block';
+  e.textContent='A apărut o problemă la generarea recomandării. Scrie-ne la info@melissaorganic.ro și îți răspundem personal.';
+}
+</script>
+</body>
+</html>

@@ -233,6 +233,7 @@ function calcProfile(){
 
 function showResult(key){
   show('s-result');
+  fbq('track', 'Lead');
   const p=PROFILES[key];
   document.getElementById('r-title').textContent=p.stil;
   document.getElementById('r-body').innerHTML=

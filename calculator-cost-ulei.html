@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cât te costă uleiul per client? — Melissa Organic</title>
+
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '901065319050138');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=901065319050138&ev=PageView&noscript=1"/></noscript>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap');
+
+  :root {
+    --cream: #F7F3EE;
+    --warm-white: #FDFAF7;
+    --ink: #1C1A17;
+    --sage: #4A6741;
+    --sage-light: #7A9E70;
+    --terracotta: #C4714A;
+    --gold: #B89A5E;
+    --muted: #4A4540;
+    --border: #D0C8BE;
+    --btn-green: #3A5C32;
+    --btn-green-hover: #2C4726;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+
+  .container {
+    max-width: 560px;
+    width: 100%;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .header .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.75rem;
+  }
+
+  .header h1 {
+    font-size: 2.4rem;
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .header h1 em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+
+  .header p {
+    font-size: 1.15rem;
+    color: var(--muted);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  /* Card */
+  .card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  /* Step */
+  .step {
+    display: none;
+    padding: 2rem 2.5rem;
+    animation: fadeIn 0.35s ease;
+  }
+  .step.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .step-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 1.2rem;
+  }
+
+  .step h2 {
+    font-size: 1.55rem;
+    font-weight: 400;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+    color: var(--ink);
+  }
+
+  .step .sub {
+    font-size: 1.05rem;
+    color: var(--muted);
+    font-weight: 400;
+    margin-bottom: 1.8rem;
+    line-height: 1.5;
+  }
+
+  /* Options */
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .option {
+    border: 1px solid var(--border);
+    border-radius: 1px;
+    padding: 0.9rem 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--ink);
+  }
+
+  .option:hover {
+    border-color: var(--sage);
+    background: rgba(122, 140, 110, 0.05);
+  }
+
+  .option.selected {
+    border-color: var(--terracotta);
+    background: rgba(196, 113, 74, 0.06);
+    color: var(--terracotta);
+  }
+
+  .option .opt-letter {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    width: 22px;
+    height: 22px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    opacity: 0.6;
+  }
+
+  .option .opt-text {
+    line-height: 1.3;
+  }
+
+  .option .opt-note {
+    font-size: 0.95rem;
+    opacity: 0.75;
+    display: block;
+    font-style: italic;
+  }
+
+  /* Price input */
+  .price-input-wrap {
+    margin-top: 0.5rem;
+  }
+
+  .price-input-wrap label {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .price-input-wrap input {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 1px;
+    padding: 0.8rem 1rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--ink);
+    background: transparent;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .price-input-wrap input:focus {
+    border-color: var(--sage);
+  }
+
+  .price-input-wrap .input-hint {
+    margin-top: 0.4rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* Nav */
+  .nav {
+    padding: 1.2rem 2.5rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .btn-back {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem 0;
+    transition: color 0.2s;
+  }
+  .btn-back:hover { color: var(--ink); }
+
+  .btn-next {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    padding: 0.75rem 1.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 1px;
+  }
+  .btn-next:hover { background: var(--terracotta); }
+  .btn-next:disabled { opacity: 0.3; cursor: default; }
+  .btn-next:disabled:hover { background: var(--ink); }
+
+  /* Progress */
+  .progress-bar {
+    height: 2px;
+    background: var(--border);
+    position: relative;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--sage);
+    transition: width 0.4s ease;
+  }
+
+  /* Result */
+  .result-card {
+    padding: 2.5rem 2.5rem 2rem;
+  }
+
+  .result-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 1.5rem;
+  }
+
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .result-row:last-of-type { border-bottom: none; }
+
+  .result-row .label {
+    font-size: 1rem;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .result-row .value {
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--ink);
+  }
+
+  .result-row .value.highlight {
+    color: var(--terracotta);
+    font-style: italic;
+  }
+
+  .result-row .value.melissa {
+    color: var(--sage);
+  }
+
+  .result-divider {
+    margin: 1.5rem 0;
+    border: none;
+    border-top: 1px dashed var(--border);
+  }
+
+  .result-insight {
+    background: rgba(122, 140, 110, 0.08);
+    border-left: 2px solid var(--sage);
+    padding: 1rem 1.2rem;
+    margin: 1.5rem 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--ink);
+    font-style: italic;
+  }
+
+  .melissa-compare {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .melissa-compare .mc-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .melissa-compare .mc-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.6rem;
+  }
+
+  .melissa-compare .mc-label {
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  .melissa-compare .mc-val {
+    font-size: 1.3rem;
+    color: var(--sage);
+    font-weight: 300;
+  }
+
+  .melissa-compare .mc-note {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .cta-wrap {
+    text-align: center;
+    padding: 1.5rem 2.5rem 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .cta-text {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  .btn-cta {
+    display: inline-block;
+    background: var(--btn-green);
+    color: white;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 1rem 2.2rem;
+    text-decoration: none;
+    border-radius: 1px;
+    transition: background 0.2s;
+  }
+  .btn-cta:hover { background: var(--btn-green-hover); }
+
+  .footer-link {
+    display: block;
+    text-align: center;
+    margin-top: 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .footer-link:hover { color: var(--ink); }
+
+  /* Footer link on each step */
+  .step-footer {
+    text-align: center;
+    padding: 0.5rem 2.5rem 1rem;
+  }
+  .step-footer a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .step-footer a:hover { color: var(--ink); }
+
+  /* Steps counter */
+  .steps-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    .step { padding: 1.5rem 1.5rem; }
+    .nav { padding: 1rem 1.5rem; }
+    .result-card { padding: 1.5rem; }
+    .cta-wrap { padding: 1.2rem 1.5rem 1.5rem; }
+    .header h1 { font-size: 1.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="eyebrow">Melissa Organic · Calculator</div>
+    <h1>Cât te costă uleiul<br><em>per client</em>?</h1>
+    <p>Am întrebat 5 terapeuți. Niciunul nu a știut să îmi spună.<br>Răspunzi cu 4 clickuri și afli.</p>
+  </div>
+
+  <div class="card">
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+    </div>
+
+    <!-- Step 1: Frecventa cumparare -->
+    <div class="step active" id="step-1">
+      <div class="step-label">Întrebarea 1 din 4</div>
+      <h2>Cât de des cumperi ulei de masaj?</h2>
+      <p class="sub">Nu calendaristic — cât durează efectiv un flacon sau o comandă până se termină.</p>
+      <div class="options" id="opts-1">
+        <button class="option" data-val="20" onclick="selectOption(this, 1)">
+          <span class="opt-letter">A</span>
+          <span class="opt-text">La 3 săptămâni sau mai des
+            <span class="opt-note">~20 de zile</span>
+          </span>
+        </button>
+        <button class="option" data-val="30" onclick="selectOption(this, 1)">
+          <span class="opt-letter">B</span>
+          <span class="opt-text">O dată pe lună
+            <span class="opt-note">~30 de zile</span>
+          </span>
+        </button>
+        <button class="option" data-val="45" onclick="selectOption(this, 1)">
+          <span class="opt-letter">C</span>
+          <span class="opt-text">La 6 săptămâni
+            <span class="opt-note">~45 de zile</span>
+          </span>
+        </button>
+        <button class="option" data-val="60" onclick="selectOption(this, 1)">
+          <span class="opt-letter">D</span>
+          <span class="opt-text">La 2 luni sau mai rar
+            <span class="opt-note">~60 de zile</span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 2: Sedinte per zi -->
+    <div class="step" id="step-2">
+      <div class="step-label">Întrebarea 2 din 4</div>
+      <h2>Câte ședințe ai în medie pe zi?</h2>
+      <p class="sub">Gândește-te la zilele obișnuite, nu la cele excepționale.</p>
+      <div class="options" id="opts-2">
+        <button class="option" data-val="2" onclick="selectOption(this, 2)">
+          <span class="opt-letter">A</span>
+          <span class="opt-text">1–2 ședințe
+            <span class="opt-note">Ritm lejer, parțial timp</span>
+          </span>
+        </button>
+        <button class="option" data-val="4" onclick="selectOption(this, 2)">
+          <span class="opt-letter">B</span>
+          <span class="opt-text">3–4 ședințe
+            <span class="opt-note">Ritm constant</span>
+          </span>
+        </button>
+        <button class="option" data-val="6" onclick="selectOption(this, 2)">
+          <span class="opt-letter">C</span>
+          <span class="opt-text">5–6 ședințe
+            <span class="opt-note">Zi plină</span>
+          </span>
+        </button>
+        <button class="option" data-val="8" onclick="selectOption(this, 2)">
+          <span class="opt-letter">D</span>
+          <span class="opt-text">7 sau mai multe
+            <span class="opt-note">Ritm intens</span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 3: Zona de lucru -->
+    <div class="step" id="step-3">
+      <div class="step-label">Întrebarea 3 din 4</div>
+      <h2>Ce lucrezi cel mai des?</h2>
+      <p class="sub">Asta influențează cât ulei consumi per ședință.</p>
+      <div class="options" id="opts-3">
+        <button class="option" data-val="35" onclick="selectOption(this, 3)">
+          <span class="opt-letter">A</span>
+          <span class="opt-text">Masajul corpului în întregime
+            <span class="opt-note">Consum mai mare — suprafață mare</span>
+          </span>
+        </button>
+        <button class="option" data-val="20" onclick="selectOption(this, 3)">
+          <span class="opt-letter">B</span>
+          <span class="opt-text">Doar spate sau segmente
+            <span class="opt-note">Consum mai mic</span>
+          </span>
+        </button>
+        <button class="option" data-val="27" onclick="selectOption(this, 3)">
+          <span class="opt-letter">C</span>
+          <span class="opt-text">Mixt — depinde de client
+            <span class="opt-note">Estimare medie</span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 4: Pret ulei actual -->
+    <div class="step" id="step-4">
+      <div class="step-label">Întrebarea 4 din 4</div>
+      <h2>Cât plătești acum pe un litru de ulei?</h2>
+      <p class="sub">Dacă nu cumperi la litru, împarte prețul la cantitate. Aproximativ e suficient.</p>
+      <div class="price-input-wrap">
+        <label>Preț în lei / litru</label>
+        <input type="number" id="priceInput" placeholder="ex: 80" min="10" max="500" oninput="checkPriceInput()">
+        <p class="input-hint">Nu știi exact? Estimează — și calculul rămâne orientativ.</p>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <div class="step" id="step-result">
+      <div class="result-card">
+        <div class="result-eyebrow">Rezultatul tău</div>
+
+        <div class="result-row">
+          <span class="label">Consum estimat per ședință</span>
+          <span class="value" id="res-ml">— ml</span>
+        </div>
+        <div class="result-row">
+          <span class="label">Ședințe estimate pe lună</span>
+          <span class="value" id="res-sedinte">—</span>
+        </div>
+        <div class="result-row">
+          <span class="label">Cost ulei actual — per ședință</span>
+          <span class="value highlight" id="res-cost-sedinta">— lei</span>
+        </div>
+        <div class="result-row">
+          <span class="label">Cost ulei actual — per lună</span>
+          <span class="value highlight" id="res-cost-luna">— lei</span>
+        </div>
+
+        <div class="result-insight" id="res-insight">
+          —
+        </div>
+
+        <div class="melissa-compare">
+          <div class="mc-title">Același calcul cu Melissa Organic · 180 lei/litru</div>
+          <div class="mc-row">
+            <span class="mc-label">Cost per ședință</span>
+            <span class="mc-val" id="melissa-sedinta">— lei</span>
+          </div>
+          <div class="mc-row">
+            <span class="mc-label">Cost per lună</span>
+            <span class="mc-val" id="melissa-luna">— lei</span>
+          </div>
+          <p class="mc-note" id="melissa-note">—</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nav -->
+    <div class="nav" id="mainNav">
+      <button class="btn-back" id="btnBack" onclick="goBack()" style="visibility: hidden">← Înapoi</button>
+      <span class="steps-meta" id="stepsMeta">1 / 4</span>
+      <button class="btn-next" id="btnNext" onclick="goNext()" disabled>Continuă →</button>
+    </div>
+    <div class="step-footer">
+      <a href="https://melissaorganic.ro" target="_blank">melissaorganic.ro</a>
+    </div>
+
+    <!-- CTA (shown only on result) -->
+    <div class="cta-wrap" id="ctaWrap" style="display:none">
+      <p class="cta-text">Vrei să testezi înainte să comanzi?<br>Cere o mostră gratuită — livrată prin curier.</p>
+      <a href="https://www.melissa-organic.ro/cere-mostra" class="btn-cta" target="_blank">Cere o mostră gratuită</a>
+      <a href="https://melissaorganic.ro" class="footer-link" target="_blank">melissaorganic.ro</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const state = {
+    step: 1,
+    totalSteps: 4,
+    answers: { 1: null, 2: null, 3: null, 4: null }
+  };
+
+  function selectOption(el, step) {
+    document.querySelectorAll(`#opts-${step} .option`).forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    state.answers[step] = parseFloat(el.dataset.val);
+    document.getElementById('btnNext').disabled = false;
+  }
+
+  function checkPriceInput() {
+    const val = parseFloat(document.getElementById('priceInput').value);
+    document.getElementById('btnNext').disabled = !(val > 0);
+    if (val > 0) state.answers[4] = val;
+  }
+
+  function updateProgress() {
+    const pct = state.step > state.totalSteps ? 100 : ((state.step - 1) / state.totalSteps) * 100;
+    document.getElementById('progressFill').style.width = pct + '%';
+  }
+
+  function goNext() {
+    if (state.step === state.totalSteps) {
+      // compute & show result
+      showResult();
+      return;
+    }
+    document.getElementById(`step-${state.step}`).classList.remove('active');
+    state.step++;
+    document.getElementById(`step-${state.step}`).classList.add('active');
+    document.getElementById('btnBack').style.visibility = 'visible';
+    document.getElementById('btnNext').disabled = state.step === 4 ? true : (state.answers[state.step] === null);
+    document.getElementById('stepsMeta').textContent = `${state.step} / ${state.totalSteps}`;
+    if (state.step === 4) {
+      const existing = parseFloat(document.getElementById('priceInput').value);
+      document.getElementById('btnNext').disabled = !(existing > 0);
+      document.getElementById('btnNext').textContent = 'Calculează →';
+    }
+    updateProgress();
+  }
+
+  function goBack() {
+    if (state.step <= 1) return;
+    document.getElementById(`step-${state.step}`).classList.remove('active');
+    state.step--;
+    document.getElementById(`step-${state.step}`).classList.add('active');
+    document.getElementById('btnNext').disabled = state.answers[state.step] === null;
+    document.getElementById('btnNext').textContent = state.step === 4 ? 'Calculează →' : 'Continuă →';
+    document.getElementById('stepsMeta').textContent = `${state.step} / ${state.totalSteps}`;
+    if (state.step === 1) document.getElementById('btnBack').style.visibility = 'hidden';
+    updateProgress();
+  }
+
+  function showResult() {
+    const zile = state.answers[1];       // durata flacon
+    const sedintePeZi = state.answers[2]; // sedinte/zi
+    const mlPerSedinta = state.answers[3]; // ml per sedinta
+    const pretLitru = state.answers[4];   // lei/litru actual
+
+    // calcule
+    const sedintePeLuna = Math.round(sedintePeZi * 22); // ~22 zile lucratoare
+    const mlPeLuna = sedintePeLuna * mlPerSedinta;
+    const litriPeLuna = mlPeLuna / 1000;
+
+    const costPerSedinta = (pretLitru / 1000) * mlPerSedinta;
+    const costPerLuna = costPerSedinta * sedintePeLuna;
+
+    const melissaPerSedinta = (180 / 1000) * mlPerSedinta;
+    const melissaPerLuna = melissaPerSedinta * sedintePeLuna;
+
+    const diff = costPerSedinta - melissaPerSedinta;
+    const diffLuna = costPerLuna - melissaPerLuna;
+
+    // populate
+    document.getElementById('res-ml').textContent = `~${mlPerSedinta} ml`;
+    document.getElementById('res-sedinte').textContent = `~${sedintePeLuna}`;
+    document.getElementById('res-cost-sedinta').textContent = costPerSedinta.toFixed(2) + ' lei';
+    document.getElementById('res-cost-luna').textContent = costPerLuna.toFixed(2) + ' lei';
+
+    // insight
+    let insight = '';
+    if (costPerSedinta < 1) {
+      insight = `Uleiul te costă mai puțin de un leu per ședință. E aproape invizibil în costuri — dar asta nu înseamnă că produsul e și potrivit pentru ce faci.`;
+    } else if (costPerSedinta < 3) {
+      insight = `Uleiul te costă între 1 și 3 lei per ședință. O sumă mică per client — și asta înseamnă că nu merită să economisești pe un produs care îți influențează direct calitatea lucrului.`;
+    } else {
+      insight = `La ${costPerSedinta.toFixed(2)} lei per ședință, uleiul are o pondere reală în costurile tale lunare. Merită să te asiguri că ce folosești face exact ce ai nevoie.`;
+    }
+    document.getElementById('res-insight').textContent = insight;
+
+    // melissa
+    document.getElementById('melissa-sedinta').textContent = melissaPerSedinta.toFixed(2) + ' lei';
+    document.getElementById('melissa-luna').textContent = melissaPerLuna.toFixed(2) + ' lei';
+
+    let melissaNote = '';
+    if (diff > 0.5) {
+      melissaNote = `Cu Melissa Organic ai economisi ${diffLuna.toFixed(0)} lei pe lună față de ce plătești acum — cu un ulei formulat specific pentru tipul de masaj pe care îl practici.`;
+    } else if (diff < -0.5) {
+      melissaNote = `Melissa Organic costă mai mult față de ce plătești acum — ${Math.abs(diffLuna).toFixed(0)} lei în plus pe lună. Diferența are sens dacă simți că uleiul actual nu se comportă cum ai nevoie.`;
+    } else {
+      melissaNote = `Prețul e similar cu ce plătești acum. Diferența nu e în cost — e în modul în care uleiul se comportă în manevra ta concretă.`;
+    }
+    document.getElementById('melissa-note').textContent = melissaNote;
+
+    // show result
+    document.getElementById(`step-${state.step}`).classList.remove('active');
+    document.getElementById('step-result').classList.add('active');
+    document.getElementById('mainNav').style.display = 'none';
+    document.getElementById('ctaWrap').style.display = 'block';
+    document.getElementById('progressFill').style.width = '100%';
+    // Fire Meta Pixel event
+    if (typeof fbq !== 'undefined') fbq('track', 'ViewContent');
+  }
+</script>
+</body>
+</html>
